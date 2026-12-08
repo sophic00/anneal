@@ -186,6 +186,10 @@ pub enum CoreCallOp {
         pointee: Ty,
     },
     StrAsBytes,
+    /// `core::fmt::Formatter::write_str(&mut self, s: &str) -> fmt::Result`,
+    /// modeled as a 3-way demonic choice (`Ok(())`, `Err(fmt::Error)`, or
+    /// panic/abort) after validating `&mut Formatter` and `&str`.
+    FmtWriteStr,
     PtrCast {
         mutability: Mutability,
     },
@@ -671,6 +675,7 @@ impl Terminator {
                     | CoreCallOp::IntToNeBytes { .. }
                     | CoreCallOp::IntFromNeBytes { .. }
                     | CoreCallOp::StrAsBytes
+                    | CoreCallOp::FmtWriteStr
                     | CoreCallOp::PtrCast { .. }
                     | CoreCallOp::PanicAbort
                     | CoreCallOp::VecLen
@@ -755,6 +760,7 @@ pub(super) fn check_switch_targets(discr_ty: &Ty, targets: &[(u128, u32)]) -> Re
         | Ty::RawPtr { .. }
         | Ty::Slice { .. }
         | Ty::Str
+        | Ty::FmtFormatter
         | Ty::Vec { .. }
         | Ty::Box { .. }
         | Ty::RangeTo { .. }

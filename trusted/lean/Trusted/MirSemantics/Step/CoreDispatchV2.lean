@@ -774,7 +774,7 @@ noncomputable def execCoreCallWithMemOutcome (m : MemoryState)
   | .vecIndex | .vecIndexMut | .vecDeref | .vecDerefMut | .vecReserve
   | .boxFromVec | .boxDeref | .boxDerefMut | .boxClone | .boxNew _ =>
     execCoreContractOpOutcome m op args dstTy
-  | .panicAbort => .fault .unsupported
+  | .panicAbort | .fmtWriteStr => .fault .unsupported
 
 /-- Validate the evaluated `&str` argument of `CoreCallOp.panicAbort`
 (`core::panicking::{panic, panic_nounwind}`) against `m`, requiring a single

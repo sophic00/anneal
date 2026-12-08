@@ -1365,3 +1365,9 @@ lean_ctor = "scalarClone"
 rust_variant = "ScalarClone"
 reason = "tier1_candidate"
 note = "Pure scalar Clone helper; candidate for Tier-1 MIR lowering."
+
+[[excluded]]
+lean_ctor = "fmtWriteStr"
+rust_variant = "FmtWriteStr"
+reason = "existing_tier2_unmigrated"
+note = "Nondeterministic 3-way demonic core::fmt::Formatter::write_str contract via ValidChoiceV2."
