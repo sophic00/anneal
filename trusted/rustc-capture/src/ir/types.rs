@@ -480,8 +480,9 @@ impl StructTy {
     }
 
     /// A synthetic struct representing a concrete instantiation of a generic
-    /// crate-local struct whose fields may be owned data or 1-level borrowed
-    /// references / raw pointers ([`Ty::is_ptr_or_ref_struct_field_v2`]),
+    /// crate-local struct or a transparent sysroot wrapper (such as
+    /// `core::mem::ManuallyDrop<T>`) whose fields may be owned data or 1-level
+    /// borrowed references / raw pointers ([`Ty::is_ptr_or_ref_struct_field_v2`]),
     /// keyed by its canonical pre-hash identity string `key` (via
     /// [`synthetic_struct_id`]). [`Ty::is_supported_v2_local`] admits the
     /// struct only when it is purely owned data or satisfies
@@ -541,6 +542,20 @@ impl StructTy {
 
     pub fn fields(&self) -> &[Ty] {
         &self.fields
+    }
+
+    /// Whether this struct is a single-field transparent wrapper around
+    /// `inner` (one field at byte offset `0` whose modeled size and alignment
+    /// equal the struct's), matching
+    /// `Trusted.MirSemantics.isTransparentWrapperStructV2`.
+    pub fn is_transparent_wrapper_of(&self, inner: &Ty) -> bool {
+        let Some((inner_size, inner_align_log2)) = inner.v2_layout() else {
+            return false;
+        };
+        self.layout.field_offsets.as_slice() == [0]
+            && matches!(self.fields.as_slice(), [field] if field == inner)
+            && self.layout.size == inner_size
+            && self.layout.align_log2 == inner_align_log2
     }
 }
 
