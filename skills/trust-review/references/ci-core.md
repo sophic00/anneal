@@ -194,7 +194,7 @@ Every caller, and `anneal-pr-hygiene.yml`, sets workflow-level
   `theory/bundle-manifest.json`, `trusted/audit/SpecPreflight.lean`,
   `trusted/audit/TrustedBoundary.lean`, `trusted/audit/TrustedBoundary/**`,
   `trusted/audit/library-lock.json`,
-  `trusted/cargo-anneal/src/trusted_bundle.rs`, `ci/anneal_ci_lib.py`,
+  `trusted/anneal-lean-host/src/trusted_bundle.rs`, `ci/anneal_ci_lib.py`,
   `ci/pack_omnibus_archive.sh`, `ci/prebuild_bundled_oleans.py`,
   `ci/run_anneal_check.sh`, and `ci/workflow_yaml.py`.
   `anneal-bundled-oleans-base-v1` is a partial `main`-base fallback slot keyed
