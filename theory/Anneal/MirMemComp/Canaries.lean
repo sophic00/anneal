@@ -309,13 +309,13 @@ theorem trusted_stack_u32_lifecycle_and_frame_sound
               { aStored with
                 bytes := allocBytes.take 0 ++ List.replicate 4 .uninit ++
                   allocBytes.drop 4 }
-              (m0.allocations ++ [aStored])⟩) =
+              (m0.allocations ++ [aStored]), []⟩) =
       Except.ok m3
     rw [hAllocLen, ite_bool_falseK (rfl : (!Nat.ble 4 4) = false),
       listTake_zeroK, ← hAllocLen, listDrop_exactK, listAppend_nil_rightK]
     change
       Except.ok
-        ⟨id + 1, execReplaceAllocation aInit (m0.allocations ++ [aStored])⟩ =
+        ⟨id + 1, execReplaceAllocation aInit (m0.allocations ++ [aStored]), []⟩ =
       Except.ok m3
     rw [hRepDeinit]
   have hDead :=

@@ -54,7 +54,7 @@ and governed by
 | Rvalues | [`Rvalue`](../../trusted/lean/Trusted/MirAst/Rvalues.lean) | [`Rvalue`](../../trusted/rustc-capture/src/ir/rvalues.rs) | 20 | 19 | 19 | 1 | 0 |
 | Binary Operators | [`BinOp`](../../trusted/lean/Trusted/MirAst/Rvalues.lean) | [`BinOp`](../../trusted/rustc-capture/src/ir/rvalues.rs) | 26 | 26 | 26 | 0 | 0 |
 | Unary Operators | [`UnOp`](../../trusted/lean/Trusted/MirAst/Rvalues.lean) | [`UnOp`](../../trusted/rustc-capture/src/ir/rvalues.rs) | 3 | 3 | 3 | 0 | 0 |
-| Cast Kinds | [`CastKind`](../../trusted/lean/Trusted/MirAst/Rvalues.lean) | [`CastKind`](../../trusted/rustc-capture/src/ir/rvalues.rs) | 7 | 7 | 6 | 1 | 1 |
+| Cast Kinds | [`CastKind`](../../trusted/lean/Trusted/MirAst/Rvalues.lean) | [`CastKind`](../../trusted/rustc-capture/src/ir/rvalues.rs) | 8 | 8 | 7 | 1 | 1 |
 | Statements | [`StatementKind`](../../trusted/lean/Trusted/MirAst/Statements.lean) | [`Statement`](../../trusted/rustc-capture/src/ir/rvalues.rs) | 6 | 7 | 5 | 1 | 2 |
 | Terminators | [`TerminatorKind`](../../trusted/lean/Trusted/MirAst/Terminators.lean) | [`Terminator`](../../trusted/rustc-capture/src/ir/terminators.rs) | 13 | 12 | 12 | 1 | 0 |
 | Assert Kinds | [`AssertKind`](../../trusted/lean/Trusted/MirAst/Terminators.lean) | [`AssertKind`](../../trusted/rustc-capture/src/ir/terminators.rs) | 8 | 7 | 7 | 1 | 0 |
@@ -63,7 +63,7 @@ and governed by
 | Core Call Operations | [`CoreCallOp`](../../trusted/lean/Trusted/MirAst/Terminators.lean) | [`CoreCallOp`](../../trusted/rustc-capture/src/ir/terminators.rs) | 87 | 87 | 87 | 0 | 0 |
 | Sysroot Numeric Call Kinds | [`SysrootNumKind`](../../trusted/lean/Trusted/MirAst/Terminators.lean) | [`SysrootNumKind`](../../trusted/rustc-capture/src/ir/terminators.rs) | 6 | 6 | 6 | 0 | 0 |
 | Call Dispatch Modes | [`CallVia`](../../trusted/lean/Trusted/MirAst/Terminators.lean) | [`CallVia`](../../trusted/rustc-capture/src/ir/terminators.rs) | 3 | 3 | 3 | 0 | 0 |
-| **Total** | | | **238** | **236** | **230** | **8** | **6** |
+| **Total** | | | **239** | **237** | **231** | **8** | **6** |
 
 ## Types and Layouts
 
@@ -287,9 +287,9 @@ and governed by
 
 ### Cast Kinds
 
-- Lean (7):
+- Lean (8):
   [`CastKind`](../../trusted/lean/Trusted/MirAst/Rvalues.lean)
-- Rust capture IR (7):
+- Rust capture IR (8):
   [`CastKind`](../../trusted/rustc-capture/src/ir/rvalues.rs)
 
 | Lean Constructor | Rust IR Variant | Status |
@@ -297,6 +297,7 @@ and governed by
 | `intToInt` | `IntToInt` | Captured & Modeled |
 | `ptrToPtr` | `PtrToPtr` | Captured & Modeled |
 | `intToPtr` | `IntToPtr` | Captured & Modeled |
+| `ptrToInt` | `PtrToInt` | Captured & Modeled |
 | `unsize` | `Unsize` | Captured & Modeled |
 | `boxAsRef` | `BoxAsRef` | Captured & Modeled |
 | `transmute` | `Transmute` | Captured & Modeled |

@@ -2125,6 +2125,7 @@ fn zero_sized_memory_ops_check_allocation_and_alignment_only() {
 
     let mut mem = MemoryState {
         next_alloc_id: 10,
+        exposed_allocs: Vec::new(),
         allocations: vec![
             Allocation {
                 alloc_id: 2,
@@ -4411,7 +4412,11 @@ fn caller_memory_u64_max_rejected_and_stack_alloc_id_overflow_fails_closed() {
         FaultKind::Unsupported
     );
 
-    let mut exhausted = memory::MemoryState { next_alloc_id: u64::MAX, allocations: Vec::new() };
+    let mut exhausted = memory::MemoryState {
+        next_alloc_id: u64::MAX,
+        allocations: Vec::new(),
+        exposed_allocs: Vec::new(),
+    };
     assert_eq!(
         exhausted.try_allocate_stack(LayoutData { size: 4, align_log2: 2 }).unwrap_err().kind,
         FaultKind::Unsupported
@@ -4449,6 +4454,7 @@ fn fail_closed_witness_classification_and_profile_v2_aggregate_unit_endian_parit
     //    (`ReplayableMiriUb`).
     let sym_mem = memory::MemoryState {
         next_alloc_id: 10,
+        exposed_allocs: Vec::new(),
         allocations: vec![
             Allocation {
                 alloc_id: 2,
@@ -5368,6 +5374,7 @@ fn entry_alloc_id_freshness_assign_overlap_ub_and_slice_elem_size_parity() {
     // 4. `slice_get_unchecked_check` scales `start_off` by `elem_size`.
     let mem4 = memory::MemoryState {
         next_alloc_id: 2,
+        exposed_allocs: Vec::new(),
         allocations: vec![Allocation {
             alloc_id: 1,
             align_log2: 2,
@@ -7210,6 +7217,7 @@ fn uninhabited_zero_variant_never_validity_layout_and_ub_parity() {
     // a live allocation) must fail `ref_valid_in_mem` with `Undefined`.
     let mem = memory::MemoryState {
         next_alloc_id: 2,
+        exposed_allocs: Vec::new(),
         allocations: vec![Allocation {
             alloc_id: 1,
             align_log2: 0,
@@ -7486,6 +7494,7 @@ fn nested_wide_refs_validity_deref_copy_and_fail_closed_parity() {
             },
         ],
         next_alloc_id: 7,
+        exposed_allocs: Vec::new(),
     };
     let ptr =
         |aid| Val::Ptr(PtrVal { alloc_id: Some(aid), offset_bytes: 0, width: IntWidth::Isize });

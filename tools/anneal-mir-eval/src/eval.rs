@@ -5949,7 +5949,7 @@ fn eval_rvalue_v2(
             if !dst_ty.structural_eq(ty) {
                 return Err(FaultDetail::unsupported("IntToPtr destination type mismatch"));
             }
-            let Ty::RawPtr { pointee, .. } = ty else {
+            let Ty::RawPtr { mutability: cast_mut, pointee } = ty else {
                 return Err(FaultDetail::unsupported("IntToPtr target must be raw pointer"));
             };
             if pointee.is_unsized() {
@@ -5957,20 +5957,96 @@ fn eval_rvalue_v2(
             }
             let (src_ty, slot_val) =
                 eval_operand_to_slot_v2(body_locals, locals, moved, mem, operand, endian)?;
-            match (src_ty, slot_val) {
+            let addr: u64 = match (src_ty, slot_val) {
                 (ty_src, ReadSlotVal::Init(Val::Scalar(sv))) if ty_src.is_usize() => {
-                    Ok(Val::Ptr(PtrVal {
-                        alloc_id: None,
-                        offset_bytes: sv.truncated_bits() as u64,
-                        width: IntWidth::Isize,
-                    }))
+                    sv.truncated_bits() as u64
                 }
-                (_, ReadSlotVal::Uninit(class)) => Err(FaultDetail::undefined_classified(
-                    class,
-                    "IntToPtr reading uninitialized address",
-                )),
-                _ => Err(FaultDetail::unsupported("IntToPtr requires usize operand")),
+                (Ty::Int(_), ReadSlotVal::Init(Val::Scalar(sv))) => {
+                    let usize_ty =
+                        Ty::Int(crate::ir::IntTy { width: IntWidth::Isize, signed: false });
+                    let Val::Scalar(usv) =
+                        eval_int_to_int_cast(CastKind::IntToInt, &Val::Scalar(sv), &usize_ty)?
+                    else {
+                        return Err(FaultDetail::unsupported("IntToPtr usize conversion failed"));
+                    };
+                    usv.truncated_bits() as u64
+                }
+                (_, ReadSlotVal::Uninit(class)) => {
+                    return Err(FaultDetail::undefined_classified(
+                        class,
+                        "IntToPtr reading uninitialized address",
+                    ));
+                }
+                _ => return Err(FaultDetail::unsupported("IntToPtr requires integer operand")),
+            };
+            match mem.find_exposed_alloc_at(addr) {
+                None => Ok(Val::Ptr(PtrVal {
+                    alloc_id: None,
+                    offset_bytes: addr,
+                    width: IntWidth::Isize,
+                })),
+                Some((aid, off, exp_mut)) => {
+                    if *cast_mut == Mutability::Mut && exp_mut == Mutability::Shared {
+                        Err(FaultDetail::unsupported(
+                            "IntToPtr cannot upgrade shared-exposed allocation to *mut",
+                        ))
+                    } else {
+                        Ok(Val::Ptr(PtrVal {
+                            alloc_id: Some(aid),
+                            offset_bytes: off,
+                            width: IntWidth::Isize,
+                        }))
+                    }
+                }
             }
+        }
+        Rvalue::Cast { cast_kind: CastKind::PtrToInt, operand, ty } => {
+            if !dst_ty.structural_eq(ty) {
+                return Err(FaultDetail::unsupported("PtrToInt destination type mismatch"));
+            }
+            let Ty::Int(dst_int) = ty else {
+                return Err(FaultDetail::unsupported("PtrToInt target must be integer"));
+            };
+            let (src_ty, slot_val) =
+                eval_operand_to_slot_v2(body_locals, locals, moved, mem, operand, endian)?;
+            let ReadSlotVal::Init(src_val) = slot_val else {
+                let ReadSlotVal::Uninit(class) = slot_val else { unreachable!() };
+                return Err(FaultDetail::undefined_classified(
+                    class,
+                    "PtrToInt reading uninitialized pointer",
+                ));
+            };
+            let (Ty::RawPtr { mutability: src_mut, pointee }, Val::Ptr(p)) = (src_ty, src_val)
+            else {
+                return Err(FaultDetail::unsupported("PtrToInt requires thin raw pointer"));
+            };
+            if pointee.is_unsized() {
+                return Err(FaultDetail::unsupported("PtrToInt source must be sized"));
+            }
+            let addr64: u64 = match p.alloc_id {
+                None => p.offset_bytes,
+                Some(aid) => {
+                    if let Some(a) = mem.find(aid) {
+                        if !crate::memory::alloc_addr_representable(a) {
+                            return Err(FaultDetail::unsupported(
+                                "PtrToInt allocation not address-representable",
+                            ));
+                        }
+                        let live = a.live;
+                        if live {
+                            mem.mark_alloc_exposed(aid, src_mut);
+                        }
+                        crate::memory::alloc_base_addr(aid).wrapping_add(p.offset_bytes)
+                    } else if aid == 0 || aid >= crate::memory::ALLOC_BASE_ADDR_STRIDE {
+                        return Err(FaultDetail::unsupported(
+                            "PtrToInt dangling alloc_id outside representable range",
+                        ));
+                    } else {
+                        crate::memory::alloc_base_addr(aid).wrapping_add(p.offset_bytes)
+                    }
+                }
+            };
+            Ok(Val::Scalar(ScalarVal::new(dst_int.width, dst_int.signed, addr64 as u128)))
         }
         Rvalue::Discriminant { place } => eval_discriminant_rvalue(
             body_locals,
@@ -7063,6 +7139,7 @@ mod overlapping_copy_class_tests {
         let ptr_bool = Ty::RawPtr { mutability: Mutability::Shared, pointee: Box::new(Ty::Bool) };
         let mem = MemoryState {
             next_alloc_id: 3,
+            exposed_allocs: Vec::new(),
             allocations: vec![
                 Allocation {
                     alloc_id: 1,
@@ -7188,6 +7265,7 @@ mod overlapping_copy_class_tests {
         bytes.extend([AllocByte::Uninit; 3]);
         let mut mem = MemoryState {
             next_alloc_id: 2,
+            exposed_allocs: Vec::new(),
             allocations: vec![Allocation {
                 alloc_id: 1,
                 align_log2: 2,
@@ -7241,6 +7319,7 @@ mod overlapping_copy_class_tests {
         let slice_ty = Ty::Slice { elem: Box::new(ref_u8.clone()) };
         let mut mem = MemoryState {
             next_alloc_id: 3,
+            exposed_allocs: Vec::new(),
             allocations: vec![Allocation {
                 alloc_id: 1,
                 align_log2: 3,
@@ -7304,6 +7383,7 @@ mod overlapping_copy_class_tests {
         let slice_arr4_ty = Ty::Slice { elem: Box::new(arr4_ty) };
         let mut mem = MemoryState {
             next_alloc_id: 2,
+            exposed_allocs: Vec::new(),
             allocations: vec![Allocation {
                 alloc_id: 1,
                 align_log2: 0,
@@ -7408,6 +7488,7 @@ mod ptr_and_slice_core_call_tests {
             Ty::RawPtr { mutability: Mutability::Mut, pointee: Box::new(u8_ty.clone()) };
         let mut mem = MemoryState {
             next_alloc_id: 2,
+            exposed_allocs: Vec::new(),
             allocations: vec![Allocation {
                 alloc_id: 1,
                 align_log2: 0,
@@ -7470,6 +7551,7 @@ mod ptr_and_slice_core_call_tests {
             Ty::RawPtr { mutability: Mutability::Shared, pointee: Box::new(u8_ty.clone()) };
         let mut mem = MemoryState {
             next_alloc_id: 2,
+            exposed_allocs: Vec::new(),
             allocations: vec![Allocation {
                 alloc_id: 1,
                 align_log2: 0,
@@ -7515,6 +7597,7 @@ mod ptr_and_slice_core_call_tests {
         // with `FaultKind::Unsupported`.
         let mut rw_mem = MemoryState {
             next_alloc_id: 2,
+            exposed_allocs: Vec::new(),
             allocations: vec![Allocation {
                 alloc_id: 1,
                 align_log2: 0,

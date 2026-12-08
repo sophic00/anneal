@@ -170,6 +170,23 @@ pub fn valid_caller_memory(cm: &CallerMemory) -> bool {
 pub struct MemoryState {
     pub next_alloc_id: u64,
     pub allocations: Vec<Allocation>,
+    #[serde(default)]
+    pub exposed_allocs: Vec<(u64, Mutability)>,
+}
+
+/// Stride separating synthetic 64-bit allocation base addresses (`2^32`).
+pub const ALLOC_BASE_ADDR_STRIDE: u64 = 1u64 << 32;
+
+/// Synthetic 64-bit base address assigned to allocation `alloc_id`.
+pub const fn alloc_base_addr(alloc_id: u64) -> u64 {
+    alloc_id.wrapping_mul(ALLOC_BASE_ADDR_STRIDE)
+}
+
+/// Return `true` when `a` fits within its disjoint 4 GiB address window.
+pub const fn alloc_addr_representable(a: &Allocation) -> bool {
+    a.alloc_id != 0
+        && a.alloc_id < ALLOC_BASE_ADDR_STRIDE
+        && (a.bytes.len() as u64) < ALLOC_BASE_ADDR_STRIDE
 }
 
 impl Default for MemoryState {
@@ -206,12 +223,12 @@ fn max_val_ptr_alloc_id(v: &Val) -> u64 {
 impl MemoryState {
     /// Empty memory starting with allocation id `1`.
     pub const fn empty() -> Self {
-        Self { next_alloc_id: 1, allocations: Vec::new() }
+        Self { next_alloc_id: 1, allocations: Vec::new(), exposed_allocs: Vec::new() }
     }
 
     /// Entry memory reserving allocation id `1` for the caller return place.
     pub const fn entry_memory() -> Self {
-        Self { next_alloc_id: 2, allocations: Vec::new() }
+        Self { next_alloc_id: 2, allocations: Vec::new(), exposed_allocs: Vec::new() }
     }
 
     /// Profile v2 entry memory pre-populated with caller allocations,
@@ -238,7 +255,36 @@ impl MemoryState {
             )
         })?;
         let next_alloc_id = Self::entry_memory().next_alloc_id.max(next_from_caller);
-        Ok(Self { next_alloc_id, allocations: cm.allocations.clone() })
+        Ok(Self { next_alloc_id, allocations: cm.allocations.clone(), exposed_allocs: Vec::new() })
+    }
+
+    /// Record that `alloc_id` was exposed with `mutability` (`.Mut` dominates).
+    pub fn mark_alloc_exposed(&mut self, alloc_id: u64, mutability: Mutability) {
+        if let Some((_, old_m)) = self.exposed_allocs.iter_mut().find(|(id, _)| *id == alloc_id) {
+            if matches!(mutability, Mutability::Mut) {
+                *old_m = Mutability::Mut;
+            }
+        } else {
+            self.exposed_allocs.push((alloc_id, mutability));
+        }
+    }
+
+    /// Resolve a live exposed allocation whose closed `[base, base + size]`
+    /// footprint contains `addr`, returning `(alloc_id, byte_offset, mut)`.
+    pub fn find_exposed_alloc_at(&self, addr: u64) -> Option<(u64, u64, Mutability)> {
+        for &(aid, exp_mut) in &self.exposed_allocs {
+            if let Some(a) = self.find(aid)
+                && a.live
+                && alloc_addr_representable(a)
+            {
+                let base = alloc_base_addr(aid);
+                let end = base.saturating_add(a.bytes.len() as u64);
+                if addr >= base && addr <= end {
+                    return Some((aid, addr - base, exp_mut));
+                }
+            }
+        }
+        None
     }
 
     /// Profile v2 entry memory for `(param_tys, args)`, matching

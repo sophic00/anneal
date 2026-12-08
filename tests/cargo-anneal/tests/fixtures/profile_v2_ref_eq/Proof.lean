@@ -808,7 +808,7 @@ private theorem re_findAllocation_in_valid_prefix {ext : List Allocation} :
 private theorem re_extractCallerMemory_append_eq {cm : CallerMemory}
     {nid' : Nat} {ext : List Allocation}
     (hCM : validCallerMemory cm = true) :
-    extractCallerMemory cm ⟨nid', cm.allocations ++ ext⟩ = cm := by
+    extractCallerMemory cm ⟨nid', cm.allocations ++ ext, []⟩ = cm := by
   cases cm with
   | mk allocs =>
     have hFind := re_findAllocation_in_valid_prefix (ext := ext) [] allocs
@@ -898,7 +898,7 @@ private theorem re_extractReturnMemoryV2_append_frame2 {cm : CallerMemory}
     (hCM : validCallerMemory cm = true)
     (hF1 : natNotElem a1.allocId (frameLocalAllocIds locals) = false)
     (hF2 : natNotElem a2.allocId (frameLocalAllocIds locals) = false) :
-    extractReturnMemoryV2 cm ⟨nid', cm.allocations ++ [a1, a2]⟩ locals = cm := by
+    extractReturnMemoryV2 cm ⟨nid', cm.allocations ++ [a1, a2], []⟩ locals = cm := by
   unfold extractReturnMemoryV2
   rw [re_extractCallerMemory_append_eq hCM]
   rw [re_calleeLive_append, re_calleeLive_caller _ cm.allocations cm.allocations
@@ -1950,7 +1950,7 @@ private theorem store_ref_fresh {pref : List Allocation} {nidX : AllocId} {pIn :
       (replaceAllocation
         ⟨nidX, 3, .mut, ptrBytes pIn ++ (List.replicate 8 .uninit).drop
           (ptrBytes pIn).length, true⟩
-        (pref ++ [⟨nidX, 3, .mut, List.replicate 8 .uninit, true⟩])))) = _
+        (pref ++ [⟨nidX, 3, .mut, List.replicate 8 .uninit, true⟩])) [])) = _
   rw [hRep]; rfl
 
 /-- `promoteLocalToMemory` of an initialized `&Digest` local. -/
@@ -1962,7 +1962,7 @@ private theorem promote_ref_fresh {bodyLocals : List MirTy}
       some (.immediate (some (.ptr pIn))))
     (hNid : m.nextAllocId = nidX)
     (hStore : storeIndirectV2
-      ⟨nidX + 1, m.allocations ++ [⟨nidX, 3, .mut, List.replicate 8 .uninit, true⟩]⟩
+      ⟨nidX + 1, m.allocations ++ [⟨nidX, 3, .mut, List.replicate 8 .uninit, true⟩], m.exposedAllocs⟩
       pb_refDigestTy ⟨nidX, 0⟩ (.ptr pIn) = .ok m')
     (hSet : Trusted.MirSemantics.setElem? locals lid (.indirect ⟨nidX, 0⟩) =
       some locals') :
@@ -1975,7 +1975,7 @@ private theorem promote_ref_fresh {bodyLocals : List MirTy}
   rw [show layoutOfTyV2 pb_refDigestTy = some ⟨8, 3⟩ from rfl]
   change (match storeIndirectV2
       ⟨m.nextAllocId + 1,
-        m.allocations ++ [⟨m.nextAllocId, 3, .mut, List.replicate 8 .uninit, true⟩]⟩
+        m.allocations ++ [⟨m.nextAllocId, 3, .mut, List.replicate 8 .uninit, true⟩], m.exposedAllocs⟩
       pb_refDigestTy ⟨m.nextAllocId, 0⟩ (.ptr pIn) with
     | Except.error k => Except.error k
     | Except.ok mem2 =>
@@ -2097,8 +2097,8 @@ private theorem digests_same_correct (q : Query)
   let nid := (entryMemoryWithCaller q.callerMem).nextAllocId
   let alloc1 : Allocation := ⟨nid, 3, .mut, ptrBytes pa, true⟩
   let alloc2 : Allocation := ⟨nid + 1, 3, .mut, ptrBytes pb, true⟩
-  let m1 : MemoryState := ⟨nid + 1, q.callerMem.allocations ++ [alloc1]⟩
-  let m2 : MemoryState := ⟨nid + 1 + 1, q.callerMem.allocations ++ [alloc1, alloc2]⟩
+  let m1 : MemoryState := ⟨nid + 1, q.callerMem.allocations ++ [alloc1], []⟩
+  let m2 : MemoryState := ⟨nid + 1 + 1, q.callerMem.allocations ++ [alloc1, alloc2], []⟩
   have hLt1 : ∀ a ∈ q.callerMem.allocations ++ [alloc1], a.allocId < nid + 1 := by
     intro a ha
     cases List.mem_append.mp ha with
@@ -2108,12 +2108,12 @@ private theorem digests_same_correct (q : Query)
       exact Nat.lt_succ_self nid
   have hStore1 : storeIndirectV2
       ⟨nid + 1, q.callerMem.allocations ++
-        [⟨nid, 3, .mut, List.replicate 8 .uninit, true⟩]⟩
+        [⟨nid, 3, .mut, List.replicate 8 .uninit, true⟩], []⟩
       pb_refDigestTy ⟨nid, 0⟩ (.ptr pa) = .ok m1 :=
     store_ref_fresh (re_mem_lt_entryNextAllocId0 q.callerMem) hWa
   have hStore2 : storeIndirectV2
       ⟨nid + 1 + 1, m1.allocations ++
-        [⟨nid + 1, 3, .mut, List.replicate 8 .uninit, true⟩]⟩
+        [⟨nid + 1, 3, .mut, List.replicate 8 .uninit, true⟩], m1.exposedAllocs⟩
       pb_refDigestTy ⟨nid + 1, 0⟩ (.ptr pb) = .ok m2 := by
     refine (store_ref_fresh (pref := q.callerMem.allocations ++ [alloc1]) hLt1 hWb).trans ?_
     rw [List.append_assoc]; rfl

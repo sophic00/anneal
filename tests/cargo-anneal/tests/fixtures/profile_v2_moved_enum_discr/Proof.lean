@@ -221,7 +221,7 @@ private theorem findAllocation_in_valid_prefix {ext : List Allocation} :
 private theorem extractCallerMemory_append_eq {cm : CallerMemory}
     {nid' : Nat} {ext : List Allocation}
     (hCM : validCallerMemory cm = true) :
-    extractCallerMemory cm ⟨nid', cm.allocations ++ ext⟩ = cm := by
+    extractCallerMemory cm ⟨nid', cm.allocations ++ ext, []⟩ = cm := by
   cases cm with
   | mk allocs =>
     have hFind := findAllocation_in_valid_prefix (ext := ext) [] allocs
@@ -315,7 +315,7 @@ private theorem calleeLive_cons_dead {cIds fIds : List AllocId}
 private theorem extractReturnMemoryV2_append_dead {cm : CallerMemory}
     {nid' : Nat} {a : Allocation} {locals : List LocalSlot}
     (hCM : validCallerMemory cm = true) (hDead : a.live = false) :
-    extractReturnMemoryV2 cm ⟨nid', cm.allocations ++ [a]⟩ locals = cm := by
+    extractReturnMemoryV2 cm ⟨nid', cm.allocations ++ [a], []⟩ locals = cm := by
   unfold extractReturnMemoryV2
   rw [extractCallerMemory_append_eq hCM]
   rw [calleeLive_append, calleeLive_caller _ cm.allocations cm.allocations
@@ -684,7 +684,7 @@ private theorem writeBytes_ok {m : MemoryState} {place : MemPlace}
           a.bytes.take place.offset ++ bs ++
             a.bytes.drop (place.offset + bs.length),
           a.live⟩
-        m.allocations⟩ := by
+        m.allocations, m.exposedAllocs⟩ := by
   unfold writeBytes
   rw [hFind]; dsimp only
   rw [ite_bool_false (Nat.beq bs.length 0) hBs]
@@ -703,7 +703,7 @@ private theorem deallocateStack_ok {m : MemoryState} {place : MemPlace}
     deallocateStack m place =
       .ok ⟨m.nextAllocId, replaceAllocation
         ⟨a.allocId, a.alignLog2, a.mutability, a.bytes, false⟩
-        m.allocations⟩ := by
+        m.allocations, m.exposedAllocs⟩ := by
   unfold deallocateStack
   rw [ite_bool_false (!Nat.beq place.offset 0) (by rw [hOff]; rfl)]
   rw [hFind]; dsimp only
@@ -798,7 +798,7 @@ private noncomputable def boxPtrVal (nid : Nat) : Val :=
 private noncomputable def boxMem (cm : CallerMemory) (b0 : UInt8) (live : Bool) :
     MemoryState :=
   ⟨(entryMemoryWithCaller cm).nextAllocId + 1,
-    cm.allocations ++ [aBoxU32 (entryMemoryWithCaller cm).nextAllocId b0 live]⟩
+    cm.allocations ++ [aBoxU32 (entryMemoryWithCaller cm).nextAllocId b0 live], []⟩
 
 private theorem find_aBoxU32 (cm : CallerMemory) (b0 : UInt8) (live : Bool) :
     findAllocation (entryMemoryWithCaller cm).nextAllocId
@@ -942,7 +942,7 @@ private theorem evalBoxNew_u32_ok (cm : CallerMemory) (b0 : UInt8)
     exact findAllocation_cons_eq (Nat.beq_refl _)
   have hWr : writeBytes
       ⟨nid + 1, cm.allocations ++
-        [⟨nid, 2, .mut, List.replicate 4 .uninit, true⟩]⟩
+        [⟨nid, 2, .mut, List.replicate 4 .uninit, true⟩], []⟩
       ⟨nid, 0⟩ 2
       [.init b0 none, .init 0 none, .init 0 none, .init 0 none] =
       .ok (boxMem cm b0 true) := by

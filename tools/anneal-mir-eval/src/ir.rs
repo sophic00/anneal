@@ -610,6 +610,7 @@ pub enum CastKind {
     IntToInt,
     PtrToPtr,
     IntToPtr,
+    PtrToInt,
     /// `PointerCoercion::Unsize`; captured, but not yet evaluated.
     Unsize,
     Unsupported,

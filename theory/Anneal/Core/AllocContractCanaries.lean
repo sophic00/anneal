@@ -1413,7 +1413,7 @@ private noncomputable def vl_s0 : State :=
       .immediate none, .immediate none, .immediate none, .dead,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none, .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 11 [extSliceAlloc])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 11 [extSliceAlloc] [])
 private noncomputable def vl_s1 : State :=
   State.mk [FrameState.mk 0 0 1
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1421,7 +1421,7 @@ private noncomputable def vl_s1 : State :=
       .immediate none, .immediate none, .immediate none, .immediate none,
       .dead, .immediate none, .immediate none, .immediate none,
       .immediate none, .immediate none, .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 11 [extSliceAlloc])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 11 [extSliceAlloc] [])
 private noncomputable def vl_s2 : State :=
   State.mk [FrameState.mk 0 0 2
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1429,7 +1429,7 @@ private noncomputable def vl_s2 : State :=
       .immediate none, .immediate none, .immediate none, .immediate none,
       .dead, .immediate none, .immediate none, .immediate none,
       .immediate none, .immediate none, .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 11 [extSliceAlloc])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 11 [extSliceAlloc] [])
 private noncomputable def vl_s3 : State :=
   State.mk [FrameState.mk 0 1 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1438,7 +1438,7 @@ private noncomputable def vl_s3 : State :=
       .immediate none, .immediate none, .dead, .immediate none,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 11 [extSliceAlloc])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 11 [extSliceAlloc] [])
 private noncomputable def vl_s4 : State :=
   State.mk [FrameState.mk 0 1 1
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1447,7 +1447,7 @@ private noncomputable def vl_s4 : State :=
       .immediate none, .immediate none, .dead, .immediate none,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 12 [extSliceAlloc, vl_va0])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 12 [extSliceAlloc, vl_va0] [])
 private noncomputable def vl_s5 : State :=
   State.mk [FrameState.mk 0 2 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1456,7 +1456,7 @@ private noncomputable def vl_s5 : State :=
       .immediate none, .immediate none, .dead, .immediate none,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va1, vl_buf1])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va1, vl_buf1] [])
 private noncomputable def vl_s6 : State :=
   State.mk [FrameState.mk 0 3 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1465,7 +1465,7 @@ private noncomputable def vl_s6 : State :=
       .immediate none, .immediate none, .dead, .immediate none,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va2, vl_buf2])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va2, vl_buf2] [])
 private noncomputable def vl_s7 : State :=
   State.mk [FrameState.mk 0 3 1
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1474,7 +1474,7 @@ private noncomputable def vl_s7 : State :=
       .immediate none, .immediate none, .immediate none, .dead,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none, .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va2, vl_buf2])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va2, vl_buf2] [])
 private noncomputable def vl_s8 : State :=
   State.mk [FrameState.mk 0 4 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1483,7 +1483,7 @@ private noncomputable def vl_s8 : State :=
       .immediate none, .immediate none, .immediate none, .dead,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none, .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va3, vl_buf3])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va3, vl_buf3] [])
 private noncomputable def vl_s9 : State :=
   State.mk [FrameState.mk 0 5 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1492,7 +1492,7 @@ private noncomputable def vl_s9 : State :=
       .immediate none, .immediate none, .immediate none, .dead,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none, .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4] [])
 private noncomputable def vl_s10 : State :=
   State.mk [FrameState.mk 0 5 1
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1501,7 +1501,7 @@ private noncomputable def vl_s10 : State :=
       .immediate none, .immediate none, .immediate none, .immediate none,
       .dead, .immediate none, .immediate none, .immediate none,
       .immediate none, .immediate none, .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4] [])
 private noncomputable def vl_s11 : State :=
   State.mk [FrameState.mk 0 6 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1510,7 +1510,7 @@ private noncomputable def vl_s11 : State :=
       .immediate (some (usizeVal 6)), .immediate none, .immediate none,
       .immediate none, .dead, .immediate none, .immediate none,
       .immediate none, .immediate none, .immediate none, .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4] [])
 private noncomputable def vl_s12 : State :=
   State.mk [FrameState.mk 0 7 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1520,7 +1520,7 @@ private noncomputable def vl_s12 : State :=
       .isize⟩)), .immediate none, .immediate none, .dead, .immediate none,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4] [])
 private noncomputable def vl_s13 : State :=
   State.mk [FrameState.mk 0 7 1
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1530,7 +1530,7 @@ private noncomputable def vl_s13 : State :=
       .isize⟩)), .immediate (some (u8Val 10)), .immediate none, .dead,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none, .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4] [])
 private noncomputable def vl_s14 : State :=
   State.mk [FrameState.mk 0 8 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1541,7 +1541,7 @@ private noncomputable def vl_s14 : State :=
       .immediate (some (.ptr ⟨some 12, 1, .isize⟩)), .dead, .immediate none,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf4] [])
 private noncomputable def vl_s15 : State :=
   State.mk [FrameState.mk 0 8 1
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1552,7 +1552,7 @@ private noncomputable def vl_s15 : State :=
       .immediate (some (.ptr ⟨some 12, 1, .isize⟩)), .dead, .immediate none,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf5])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf5] [])
 private noncomputable def vl_s16 : State :=
   State.mk [FrameState.mk 0 8 2
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1563,7 +1563,7 @@ private noncomputable def vl_s16 : State :=
       .immediate (some (.ptr ⟨some 12, 1, .isize⟩)), .immediate none,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none, .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf5])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf5] [])
 private noncomputable def vl_s17 : State :=
   State.mk [FrameState.mk 0 9 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1575,7 +1575,7 @@ private noncomputable def vl_s17 : State :=
       .immediate (some (.slicePtr ⟨some 12, 0, .isize⟩ 6)), .immediate none,
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf5])
+    ⟨[extSliceAlloc]⟩ (MemoryState.mk 13 [extSliceAlloc, vl_va4, vl_buf5] [])
 private noncomputable def vl_s18 : State :=
   State.mk [FrameState.mk 0 10 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1589,7 +1589,7 @@ private noncomputable def vl_s18 : State :=
       .immediate none, .immediate none, .immediate none, .immediate none,
       .immediate none] none none none]
     ⟨[extSliceAlloc]⟩ (MemoryState.mk 14 [extSliceAlloc, vl_va_uninit,
-      vl_buf5_dead, vecLifecycleBoxBuf])
+      vl_buf5_dead, vecLifecycleBoxBuf] [])
 private noncomputable def vl_s19 : State :=
   State.mk [FrameState.mk 0 10 1
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1602,7 +1602,7 @@ private noncomputable def vl_s19 : State :=
       0⟩, .immediate (some (.ptr ⟨some 14, 0, .isize⟩)), .immediate none,
       .immediate none, .immediate none, .immediate none] none none none]
     ⟨[extSliceAlloc]⟩ (MemoryState.mk 15 [extSliceAlloc, vl_va_uninit,
-      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0])
+      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0] [])
 private noncomputable def vl_s20 : State :=
   State.mk [FrameState.mk 0 11 0
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1616,7 +1616,7 @@ private noncomputable def vl_s20 : State :=
       .immediate (some (.boxPtr ⟨some 15, 0, .isize⟩ (some 6))),
       .immediate none, .immediate none, .immediate none] none none none]
     ⟨[extSliceAlloc]⟩ (MemoryState.mk 16 [extSliceAlloc, vl_va_uninit,
-      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0, vecLifecycleCloneBuf])
+      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0, vecLifecycleCloneBuf] [])
 private noncomputable def vl_s21 : State :=
   State.mk [FrameState.mk 0 11 1
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1630,7 +1630,7 @@ private noncomputable def vl_s21 : State :=
       .immediate (some (.ptr ⟨some 16, 0, .isize⟩)), .immediate none,
       .immediate none] none none none]
     ⟨[extSliceAlloc]⟩ (MemoryState.mk 17 [extSliceAlloc, vl_va_uninit,
-      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0, vecLifecycleCloneBuf, vl_ca0])
+      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0, vecLifecycleCloneBuf, vl_ca0] [])
 private noncomputable def vl_s22 : State :=
   State.mk [FrameState.mk 0 11 2
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1644,7 +1644,7 @@ private noncomputable def vl_s22 : State :=
       .immediate (some (.ptr ⟨some 16, 0, .isize⟩)),
       .immediate (some (.slicePtr ⟨some 15, 0, .isize⟩ 6)), .immediate none] none none none]
     ⟨[extSliceAlloc]⟩ (MemoryState.mk 17 [extSliceAlloc, vl_va_uninit,
-      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0, vecLifecycleCloneBuf, vl_ca0])
+      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0, vecLifecycleCloneBuf, vl_ca0] [])
 private noncomputable def vl_s23 : State :=
   State.mk [FrameState.mk 0 11 3
     [.immediate none, .immediate (some (.slicePtr ⟨some 10, 0, .isize⟩ 2)),
@@ -1659,7 +1659,7 @@ private noncomputable def vl_s23 : State :=
       .immediate (some (.slicePtr ⟨some 15, 0, .isize⟩ 6)),
       .immediate (some (usizeVal 6))] none none none]
     ⟨[extSliceAlloc]⟩ (MemoryState.mk 17 [extSliceAlloc, vl_va_uninit,
-      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0, vecLifecycleCloneBuf, vl_ca0])
+      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0, vecLifecycleCloneBuf, vl_ca0] [])
 private noncomputable def vl_s24 : State :=
   State.mk [FrameState.mk 0 11 4
     [.immediate (some (.tuple [usizeVal 6, u8Val 10, usizeVal 6])),
@@ -1675,7 +1675,7 @@ private noncomputable def vl_s24 : State :=
       .immediate (some (.slicePtr ⟨some 15, 0, .isize⟩ 6)),
       .immediate (some (usizeVal 6))] none none none]
     ⟨[extSliceAlloc]⟩ (MemoryState.mk 17 [extSliceAlloc, vl_va_uninit,
-      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0, vecLifecycleCloneBuf, vl_ca0])
+      vl_buf5_dead, vecLifecycleBoxBuf, vl_ba0, vecLifecycleCloneBuf, vl_ca0] [])
 private theorem vl_init :
     initStateV2 vecLifecycleProg vecLifecycleQuery = .ok vl_s0 := by rfl
 private theorem vl_step0 : evalStepV2 vecLifecycleProg vl_s0 = .step vl_s1 :=
@@ -1855,44 +1855,44 @@ private noncomputable def zst_s0 : State :=
     [.immediate none, .immediate none, .immediate none,
       .immediate (some .unit), .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[]⟩ (MemoryState.mk 2 [])
+    ⟨[]⟩ (MemoryState.mk 2 [] [])
 private noncomputable def zst_s1 : State :=
   State.mk [FrameState.mk 0 1 0
     [.immediate none, .immediate (some (.vec (danglingAligned 0) 0 0)),
       .immediate none, .immediate (some .unit), .immediate none,
       .immediate none, .immediate none] none none none]
-    ⟨[]⟩ (MemoryState.mk 2 [])
+    ⟨[]⟩ (MemoryState.mk 2 [] [])
 private noncomputable def zst_s2 : State :=
   State.mk [FrameState.mk 0 1 1
     [.immediate none, .indirect ⟨2, 0⟩, .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate (some .unit), .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2])
+    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2] [])
 private noncomputable def zst_s3 : State :=
   State.mk [FrameState.mk 0 2 0
     [.immediate none, .indirect ⟨2, 0⟩, .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate (some .unit), .immediate none, .immediate none,
       .immediate none] none none none]
-    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2Len1])
+    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2Len1] [])
 private noncomputable def zst_s4 : State :=
   State.mk [FrameState.mk 0 2 1
     [.immediate none, .indirect ⟨2, 0⟩, .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate (some .unit), .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate none, .immediate none] none none none]
-    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2Len1])
+    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2Len1] [])
 private noncomputable def zst_s5 : State :=
   State.mk [FrameState.mk 0 3 0
     [.immediate none, .indirect ⟨2, 0⟩, .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate (some .unit), .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate (some (usizeVal 1)), .immediate none] none none none]
-    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2Len1])
+    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2Len1] [])
 private noncomputable def zst_s6 : State :=
   State.mk [FrameState.mk 0 4 0
     [.immediate none, .indirect ⟨2, 0⟩, .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate (some .unit), .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate (some (usizeVal 1)),
       .immediate (some (.boxPtr (danglingAligned 0) none))] none none none]
-    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2Len1])
+    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2Len1] [])
 private noncomputable def zst_s7 : State :=
   State.mk [FrameState.mk 0 4 1
     [.immediate (some (.tuple [usizeVal 1,
@@ -1901,7 +1901,7 @@ private noncomputable def zst_s7 : State :=
       .immediate (some (.ptr ⟨some 2, 0, .isize⟩)),
       .immediate (some (usizeVal 1)),
       .immediate (some (.boxPtr (danglingAligned 0) none))] none none none]
-    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2Len1])
+    ⟨[]⟩ (MemoryState.mk 3 [zstVecAlloc2Len1] [])
 private theorem zst_init : initStateV2 zstVecAndBoxProg { args :=
   [] } = .ok zst_s0 := by rfl
 private theorem zst_step0 : evalStepV2 zstVecAndBoxProg zst_s0 = .step zst_s1 :=
@@ -2333,34 +2333,34 @@ private noncomputable def n8_s0 : State :=
   State.mk [FrameState.mk 0 0 0
     [.immediate none, .immediate none, .immediate none,
       .immediate (some .unit), .immediate none] none none none]
-    ⟨[]⟩ (MemoryState.mk 2 [])
+    ⟨[]⟩ (MemoryState.mk 2 [] [])
 private noncomputable def n8_s1 : State :=
   State.mk [FrameState.mk 0 1 0
     [.immediate none, .immediate (some (.vec (danglingAligned 0) 0 0)),
       .immediate none, .immediate (some .unit), .immediate none] none none none]
-    ⟨[]⟩ (MemoryState.mk 2 [])
+    ⟨[]⟩ (MemoryState.mk 2 [] [])
 private noncomputable def n8_s2 : State :=
   State.mk [FrameState.mk 0 1 1
     [.immediate none, .indirect ⟨2, 0⟩, .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate (some .unit), .immediate none] none none none]
-    ⟨[]⟩ (MemoryState.mk 3 [n8VecAlloc2])
+    ⟨[]⟩ (MemoryState.mk 3 [n8VecAlloc2] [])
 private noncomputable def n8_s3 : State :=
   State.mk [FrameState.mk 0 2 0
     [.immediate none, .indirect ⟨2, 0⟩, .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate (some .unit), .immediate none] none none none]
-    ⟨[]⟩ (MemoryState.mk 4 [n8VecAlloc2Push, n8BufAlloc3])
+    ⟨[]⟩ (MemoryState.mk 4 [n8VecAlloc2Push, n8BufAlloc3] [])
 private noncomputable def n8_s4 : State :=
   State.mk [FrameState.mk 0 2 1
     [.immediate none, .indirect ⟨2, 0⟩, .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩)), .immediate (some .unit), .immediate (some (.ptr ⟨some 2, 0,
       .isize⟩))] none none none]
-    ⟨[]⟩ (MemoryState.mk 4 [n8VecAlloc2Push, n8BufAlloc3])
+    ⟨[]⟩ (MemoryState.mk 4 [n8VecAlloc2Push, n8BufAlloc3] [])
 private noncomputable def n8_s5 : State :=
   State.mk [FrameState.mk 0 3 0
     [.immediate (some (.slicePtr ⟨some 3, 0, .isize⟩ 1)), .indirect ⟨2, 0⟩,
       .immediate (some (.ptr ⟨some 2, 0, .isize⟩)), .immediate (some .unit),
       .immediate (some (.ptr ⟨some 2, 0, .isize⟩))] none none none]
-    ⟨[]⟩ (MemoryState.mk 4 [n8VecAlloc2Push, n8BufAlloc3])
+    ⟨[]⟩ (MemoryState.mk 4 [n8VecAlloc2Push, n8BufAlloc3] [])
 private theorem n8_init : initStateV2 negLeakedVecBorrowProg { args :=
   [] } = .ok n8_s0 := by rfl
 private theorem n8_step0 :
@@ -2395,7 +2395,7 @@ noncomputable def staleVecBuf : Allocation :=
 
 /-- Memory holding only `staleVecBuf`. -/
 noncomputable def staleVecMem : MemoryState :=
-  MemoryState.mk 2 [staleVecBuf]
+  MemoryState.mk 2 [staleVecBuf] []
 
 /-- Memory after `Box<[u8]>::from` consumes the `Vec` over `staleVecBuf`:
 allocation `1` is dead, and the two elements live in a fresh allocation `2`
@@ -2403,7 +2403,7 @@ of exactly 2 bytes. -/
 noncomputable def staleBoxMem : MemoryState :=
   MemoryState.mk 3
     [{ staleVecBuf with live := false },
-     Allocation.mk 2 0 .mut [.init 3 none, .init 5 none] true]
+     Allocation.mk 2 0 .mut [.init 3 none, .init 5 none] true] []
 
 /-- Negative Canary 9 (stale provenance): `Box<[u8]>::from` on a valid
 `Vec<u8>` with `cap = 8` and `len = 2` shrinks the buffer by reallocating it.

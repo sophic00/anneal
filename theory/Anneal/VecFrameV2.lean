@@ -762,7 +762,7 @@ theorem find_append_cases {id : AllocId} {R : List Allocation}
 /-- The memory after `allocHeapBuffer`. -/
 abbrev allocMem (m : MemoryState) (size al : Nat) : MemoryState :=
   ⟨m.nextAllocId + 1, m.allocations ++
-    [⟨m.nextAllocId, al, .mut, List.replicate size .uninit, true⟩]⟩
+    [⟨m.nextAllocId, al, .mut, List.replicate size .uninit, true⟩], m.exposedAllocs⟩
 
 theorem allocHeapBuffer_eq (m : MemoryState) (size al : Nat) :
     allocHeapBuffer m size al =

@@ -1058,6 +1058,7 @@ structure StateTb where
   allocRootTags : List (AllocId × Nat)
   callerMem : CallerMemory := ⟨[]⟩
   mem : MemoryState
+  exposedTags : List (AllocId × Nat) := []
 
 /-- Initialize local tag slots from explicit pre-reborrowed `argTags`. -/
 noncomputable def tbInitCallLocalTags (argCount : Nat)
