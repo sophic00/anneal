@@ -465,9 +465,8 @@ fn sysroot_special_call<'tcx>(
         && classify::is_core_manually_drop(tcx, adt)
         && let Some(inner) = adt_args[0].as_type()
     {
-        let inner = tcx
-            .try_normalize_erasing_regions(tenv, ty::Unnormalized::new(inner))
-            .unwrap_or(inner);
+        let inner =
+            tcx.try_normalize_erasing_regions(tenv, ty::Unnormalized::new(inner)).unwrap_or(inner);
         let sized = tcx
             .layout_of(tenv.as_query_input(inner))
             .is_ok_and(|l| !l.is_unsized() && !l.is_uninhabited());

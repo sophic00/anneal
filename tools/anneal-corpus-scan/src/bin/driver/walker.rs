@@ -81,8 +81,7 @@ pub(super) fn is_const_plain_data<'tcx>(
                 && t.is_freeze(tcx, mono) =>
         {
             let Some(inner) = args[0].as_type() else { return false };
-            let Ok(inner) =
-                tcx.try_normalize_erasing_regions(mono, ty::Unnormalized::new(inner))
+            let Ok(inner) = tcx.try_normalize_erasing_regions(mono, ty::Unnormalized::new(inner))
             else {
                 return false;
             };
