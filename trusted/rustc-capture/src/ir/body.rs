@@ -20,7 +20,7 @@ use super::terminators::{
     check_move_definitely_disjoint, check_move_disjoint, check_switch_targets,
 };
 use super::types::{
-    AdtEnumTy, AdtTagEncoding, IntTy, IntWidth, KeyedEnum, Mutability, StructTy, TbLocalFacts, Ty,
+    AdtTagEncoding, IntTy, IntWidth, KeyedEnum, Mutability, StructTy, TbLocalFacts, Ty,
     check_place_mention, check_use_retag, niche_field_untagged, validate_constant,
 };
 

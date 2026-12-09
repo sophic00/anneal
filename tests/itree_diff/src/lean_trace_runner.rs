@@ -2383,7 +2383,9 @@ def describeUndefinedStepFault (prog : Program) (frame : FrameState) (mem : Memo
               | .vecIndex | .vecIndexMut | .vecDeref | .vecDerefMut | .vecReserve
               | .boxFromVec | .boxDeref | .boxDerefMut | .boxClone | .boxNew _
               | .partialEqNe _ | .refIntPartialEq _ _ _ | .refIntOrdCmp _ _ | .unitPartialEq _
-              | .scalarClone _ | .manuallyDropDeref _ _ =>
+              | .scalarClone _ | .manuallyDropDeref _ _
+              | .unsafeCellGet _ | .unsafeCellRawGet _ | .unsafeCellGetMut _
+              | .cellAsPtr _ | .cellGet _ | .cellSet _ | .cellReplace _ | .cellGetMut _ =>
                 "pointer or memory access undefined: Trusted.MirSemantics.FaultKind.undefined"
               | .numIsMultipleOf _ _ | .numNextMultipleOf _ _ | .numDivCeil _ _
               | .numCheckedAdd _ _ | .numCheckedMul _ _
@@ -2399,6 +2401,8 @@ def describeUndefinedStepFault (prog : Program) (frame : FrameState) (mem : Memo
               | .nonZeroGet _ _ | .nonZeroNew _ _ | .nonZeroNewUnchecked _ _
               | .cmpMin _ _ | .cmpMax _ _ | .memSizeOf _ | .memZeroed _
               | .manuallyDropNew _ | .manuallyDropIntoInner _
+              | .unsafeCellNew _ | .unsafeCellIntoInner _
+              | .cellNew _ | .cellIntoInner _
               | .optionIsSome _
               | .optionIsNone _ | .optionUnwrap _ | .intToLeBytes _ _
               | .intFromLeBytes _ _ | .intToBeBytes _ _ | .intFromBeBytes _ _

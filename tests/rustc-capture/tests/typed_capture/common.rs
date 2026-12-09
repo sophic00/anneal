@@ -151,7 +151,8 @@ pub(crate) fn compile_captured_lean_if_trusted_sources_present(
     let lean_lib = stage.path().join("lib");
     std::fs::create_dir_all(lean_lib.join("Trusted/MirAst")).unwrap();
 
-    for rel in [
+    let captured_src = std::fs::read_to_string(captured_lean).expect("read Captured.lean");
+    let mut modules = vec![
         "Trusted/MirAst/Types",
         "Trusted/MirAst/Places",
         "Trusted/MirAst/Rvalues",
@@ -159,7 +160,22 @@ pub(crate) fn compile_captured_lean_if_trusted_sources_present(
         "Trusted/MirAst/Terminators",
         "Trusted/MirAst/Body",
         "Trusted/MirAst",
-    ] {
+    ];
+    if captured_src.contains("import Trusted.MirSemantics.State") {
+        std::fs::create_dir_all(lean_lib.join("Trusted/MirSemantics")).unwrap();
+        modules.extend([
+            "Trusted/MirModel",
+            "Trusted/MirSemantics/Ops",
+            "Trusted/MirSemantics/Enum",
+            "Trusted/MirSemantics/Layout",
+            "Trusted/MirSemantics/Memory",
+            "Trusted/MirSemantics/Bytes",
+            "Trusted/MirSemantics/TreeBorrows",
+            "Trusted/MirSemantics/State",
+        ]);
+    }
+
+    for rel in modules {
         let src = lean_src_root.join(format!("{rel}.lean"));
         let olean = lean_lib.join(format!("{rel}.olean"));
         let out = Command::new(&lean_bin)

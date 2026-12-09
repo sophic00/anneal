@@ -482,11 +482,11 @@ impl StructTy {
     /// A synthetic struct representing a concrete instantiation of a generic
     /// crate-local struct or a transparent sysroot wrapper (such as
     /// `core::mem::ManuallyDrop<T>`) whose fields may be owned data or 1-level
-    /// borrowed references / raw pointers ([`Ty::is_ptr_or_ref_struct_field_v2`]),
-    /// keyed by its canonical pre-hash identity string `key` (via
-    /// [`synthetic_struct_id`]). [`Ty::is_supported_v2_local`] admits the
-    /// struct only when it is purely owned data or satisfies
-    /// [`Ty::is_ptr_or_ref_struct_v2`], and
+    /// borrowed references / raw pointers
+    /// ([`Ty::is_ptr_or_ref_struct_field_v2`]), keyed by its canonical pre-hash
+    /// identity string `key` (via [`synthetic_struct_id`]).
+    /// [`Ty::is_supported_v2_local`] admits the struct only when it is purely
+    /// owned data or satisfies [`Ty::is_ptr_or_ref_struct_v2`], and
     /// `validate_local_tys_with_exemptions` enforces the Profile v2 no-mix
     /// rule across its fields.
     pub fn try_new_synthetic_ptr_or_ref(

@@ -81,7 +81,11 @@ pub(super) fn is_const_plain_data<'tcx>(
                 && t.is_freeze(tcx, mono) =>
         {
             let Some(inner) = args[0].as_type() else { return false };
-            let Ok(inner) = tcx.try_normalize_erasing_regions(mono, inner) else { return false };
+            let Ok(inner) =
+                tcx.try_normalize_erasing_regions(mono, ty::Unnormalized::new(inner))
+            else {
+                return false;
+            };
             tcx.layout_of(mono.as_query_input(t))
                 .is_ok_and(|l| !l.is_uninhabited() && !l.is_unsized())
                 && is_const_plain_data(tcx, inner, visiting, depth + 1)
@@ -189,7 +193,9 @@ fn check_drop_ty<'tcx>(
                 {
                     return None;
                 }
-                let inner = tcx.try_normalize_erasing_regions(tenv, args[0].as_type()?).ok()?;
+                let inner = tcx
+                    .try_normalize_erasing_regions(tenv, ty::Unnormalized::new(args[0].as_type()?))
+                    .ok()?;
                 if live_drop {
                     let inner_needs = check_drop_ty(tcx, tenv, inner, visiting, next, true)?;
                     if inner.needs_drop(tcx, tenv) || inner_needs {
@@ -1298,7 +1304,9 @@ pub(super) fn owned_data_info<'tcx>(
             }
             if args.len() == 1 && adt.is_struct() && classify::is_core_manually_drop(tcx, adt) {
                 let Some(inner) = args[0].as_type() else { return (false, false) };
-                let Ok(inner) = tcx.try_normalize_erasing_regions(mono, inner) else {
+                let Ok(inner) =
+                    tcx.try_normalize_erasing_regions(mono, ty::Unnormalized::new(inner))
+                else {
                     return (false, false);
                 };
                 let ok = adt.repr().transparent()

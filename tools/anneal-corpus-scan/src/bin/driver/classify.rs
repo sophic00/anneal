@@ -700,8 +700,8 @@ impl<'tcx> TyClassifier<'_, 'tcx> {
             };
             let inner = self
                 .tcx
-                .try_normalize_erasing_regions(mono, inner)
-                .unwrap_or_else(|_| inner.skip_norm_wip());
+                .try_normalize_erasing_regions(mono, ty::Unnormalized::new(inner))
+                .unwrap_or(inner);
             if adt.has_dtor(self.tcx)
                 || !adt.repr().transparent()
                 || t.has_unsafe_fields()
